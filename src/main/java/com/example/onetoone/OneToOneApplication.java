@@ -21,20 +21,23 @@ public class OneToOneApplication {
 										AddressRepository addressRepository) {
 
 		return args -> {
-			Address address1 = new Address("Nobelgatan", "Malmö");
-			Address address2 = new Address("Vårvädersgatan", "Gothenburg");
+			User user1 = new User("Athanasios");
+			User user2 = new User("Anna");
 
-			User user1 = new User("Athanasios", address1);
-			User user2 = new User("Maria");
+			var address1 = new Address("Vårvädersgatan", "Gothenburg", user1);
+			var address2 = new Address("Nobelvägen", "Malmö");
+
 
 			addressRepository.save(address1);
 			addressRepository.save(address2);
 
-			userRepository.save(user1);
 			userRepository.save(user2);
 
-			userRepository.deleteById(1);
-			System.out.println(addressRepository.findAll());
+			addressRepository.deleteById(1);
+
+			System.out.println(
+					userRepository.findAll()
+			);
 		};
 	}
 

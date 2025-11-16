@@ -15,7 +15,12 @@ public class Address {
     @Column(name = "city")
     private String city;
 
-    @OneToOne(mappedBy = "address")
+    @OneToOne(cascade = CascadeType.ALL,
+                orphanRemoval = true)
+    @JoinColumn(name = "student_id",
+                referencedColumnName = "id",
+                foreignKey = @ForeignKey(name = "student_id_user_id_fk")
+    )
     User user;
 
     public Address() {
@@ -24,6 +29,12 @@ public class Address {
     public Address(String street, String city) {
         this.street = street;
         this.city = city;
+    }
+
+    public Address(String street, String city, User user) {
+        this.street = street;
+        this.city = city;
+        this.user = user;
     }
 
     public int getId() {
@@ -50,12 +61,21 @@ public class Address {
         this.city = city;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     @Override
     public String toString() {
         return "Address{" +
                 "id=" + id +
-                ", street='" + street + '\'' +
+                "street='" + street + '\'' +
                 ", city='" + city + '\'' +
+                ", user=" + user +
                 '}';
     }
 }
